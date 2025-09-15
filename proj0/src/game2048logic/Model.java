@@ -85,6 +85,12 @@ public class Model {
      * */
     public boolean emptySpaceExists() {
         // TODO: Task 2. Fill in this function.
+        int size = board.size();
+        for (int x = 0; x < size; ++x) {
+            for (int y = 0; y < size; ++y) {
+                if (board.tile(x, y) == null) return true;
+            }
+        }
         return false;
     }
 
@@ -95,6 +101,15 @@ public class Model {
      */
     public boolean maxTileExists() {
         // TODO: Task 3. Fill in this function.
+        int size = board.size();
+        for (int x = 0; x < size; ++x) {
+            for (int y = 0; y < size; ++y) {
+                Tile tile = board.tile(x, y);
+                if (tile != null) {
+                    if (tile.value() == this.MAX_PIECE) return true;
+                }
+            }
+        }
         return false;
     }
 
@@ -106,6 +121,24 @@ public class Model {
      */
     public boolean atLeastOneMoveExists() {
         // TODO: Fill in this function.
+        if (emptySpaceExists()) return true;
+        else {
+            // if enter here, it means there are no empty tile
+            int size = board.size();
+            for (int x = 0; x < size; ++x) {
+                for (int y = 0; y < size; ++y) {
+                    int tileVal = board.tile(x, y).value();
+                    int upTile = (y + 1) < size ? board.tile(x, y + 1).value() : 0;
+                    int downTile = (y - 1) >= 0 ? board.tile(x, y - 1).value() : 0;
+                    int leftTile = (x - 1) >= 0 ? board.tile(x - 1, y).value() : 0;
+                    int rightTile = (x + 1) < size ? board.tile(x + 1, y).value() : 0;
+                    if (tileVal == upTile || tileVal == downTile ||
+                        tileVal == leftTile || tileVal == rightTile)   {
+                        return true;
+                    }
+                }
+            }
+        }
         return false;
     }
 
