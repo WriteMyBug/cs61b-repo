@@ -128,12 +128,12 @@ public class Model {
             for (int x = 0; x < size; ++x) {
                 for (int y = 0; y < size; ++y) {
                     int tileVal = board.tile(x, y).value();
-                    int upTile = (y + 1) < size ? board.tile(x, y + 1).value() : 0;
-                    int downTile = (y - 1) >= 0 ? board.tile(x, y - 1).value() : 0;
-                    int leftTile = (x - 1) >= 0 ? board.tile(x - 1, y).value() : 0;
-                    int rightTile = (x + 1) < size ? board.tile(x + 1, y).value() : 0;
-                    if (tileVal == upTile || tileVal == downTile ||
-                        tileVal == leftTile || tileVal == rightTile)   {
+                    int upTileVal = (y + 1) < size ? board.tile(x, y + 1).value() : 0;
+                    int downTileVal = (y - 1) >= 0 ? board.tile(x, y - 1).value() : 0;
+                    int leftTileVal = (x - 1) >= 0 ? board.tile(x - 1, y).value() : 0;
+                    int rightTileVal = (x + 1) < size ? board.tile(x + 1, y).value() : 0;
+                    if (tileVal == upTileVal || tileVal == downTileVal ||
+                        tileVal == leftTileVal || tileVal == rightTileVal)   {
                         return true;
                     }
                 }
@@ -158,9 +158,21 @@ public class Model {
      */
     public void moveTileUpAsFarAsPossible(int x, int y) {
         Tile currTile = board.tile(x, y);
+        if (currTile == null) return;
         int myValue = currTile.value();
         int targetY = y;
-
+        for (int i = y + 1; i < board.size(); ++i){
+            if (board.tile(x, i) == null) targetY++;
+            else {
+                if (board.tile(x, i).value() == myValue && !board.tile(x, i).wasMerged()) targetY++;
+                break;
+            }
+        }
+        // if targetY is equal to y ,then it means don't need to move, so never call the move function, just return;
+        if (targetY == y) return;
+        board.move(x, targetY, currTile);
+        Tile resTile = board.tile(x, targetY);
+        score += resTile.value() * (resTile.wasMerged() ? 1 : 0);
         // TODO: Tasks 5, 6, and 10. Fill in this function.
     }
 
@@ -171,10 +183,23 @@ public class Model {
      * */
     public void tiltColumn(int x) {
         // TODO: Task 7. Fill in this function.
+        int size = board.size();
+        for (int y = size - 2; y >= 0; --y) {
+            Tile currTile = board.tile(x, y);
+            if (currTile != null) {
+                moveTileUpAsFarAsPossible(x, y);
+            }
+        }
     }
 
     public void tilt(Side side) {
         // TODO: Tasks 8 and 9. Fill in this function.
+        board.setViewingPerspective(side);
+        int size = board.size();
+        for (int x = 0; x < size; x++) {
+            tiltColumn(x);
+        }
+        board.setViewingPerspective(Side.NORTH);
     }
 
     /** Tilts every column of the board toward SIDE.
