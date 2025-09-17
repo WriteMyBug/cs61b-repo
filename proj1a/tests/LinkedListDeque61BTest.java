@@ -62,17 +62,98 @@ public class LinkedListDeque61BTest {
         Deque61B<Integer> lld1 = new LinkedListDeque61B<>();
         assertThat(lld1.isEmpty()).isTrue();
         lld1.addFirst(1);
+        lld1.addLast(2);
         assertThat(lld1.isEmpty()).isFalse();
     }
 
     @Test
     public void sizeTest() {
         Deque61B<Integer> lld1 = new LinkedListDeque61B<>();
-        assertWithMessage("expected 0, but {}", lld1.size()).that(lld1.size())
+        assertWithMessage("expected 0, but " + Integer.valueOf(lld1.size())).that(lld1.size())
                 .isEqualTo(0);
         lld1.addLast(1);
         lld1.addLast(2);
-        assertWithMessage("expected 2, but {}", lld1.size()).that(lld1.size())
-                .isEqualTo(0);
+        lld1.addLast(2);
+        lld1.addLast(2);
+//        assertWithMessage("expected 2, but }" + Integer.valueOf(lld1.size())).that(lld1.size())
+//                .isEqualTo(2);
+        assertThat(lld1.size()).isEqualTo(4);
+    }
+
+    @Test
+    public void getTest() {
+        Deque61B<Integer> lld1 = new LinkedListDeque61B<>();
+        assertThat(lld1.get(0)).isEqualTo(null);
+        lld1.addLast(1);
+        lld1.addLast(2);
+        lld1.addLast(3);
+        assertThat(lld1.get(9)).isEqualTo(null);
+        assertThat(lld1.get(3)).isEqualTo(null);
+        assertThat(lld1.get(0)).isEqualTo(1);
+        assertThat(lld1.get(1)).isEqualTo(2);
+        assertThat(lld1.get(2)).isEqualTo(3);
+    }
+
+    @Test
+    public void getRecursiveTest() {
+        Deque61B<Integer> lld1 = new LinkedListDeque61B<>();
+        assertThat(lld1.getRecursive(0)).isEqualTo(null);
+        lld1.addLast(1);
+        lld1.addLast(2);
+        lld1.addLast(3);
+        assertThat(lld1.getRecursive(9)).isEqualTo(null);
+        assertThat(lld1.getRecursive(3)).isEqualTo(null);
+        assertThat(lld1.getRecursive(0)).isEqualTo(1);
+        assertThat(lld1.getRecursive(1)).isEqualTo(2);
+        assertThat(lld1.getRecursive(2)).isEqualTo(3);
+    }
+
+    @Test
+    public void removeFirstTest() {
+        Deque61B<Integer> lld1 = new LinkedListDeque61B<>();
+        // case 1 : empty list
+        assertWithMessage("case 1 : empty list").that(lld1.removeFirst()).isEqualTo(null);
+
+        // case 2 : only one items in list
+        lld1.addLast(1);
+        assertWithMessage("case 2 : only one items in list").that(lld1.removeFirst()).isEqualTo(1);
+        assertWithMessage("case 2 : only one items in list").that(lld1.size()).isEqualTo(0);
+
+        // case 3 : more items in list
+        lld1.addLast(1);
+        lld1.addLast(2);
+        lld1.addLast(3);
+        lld1.addLast(4);
+        assertWithMessage("case 3 : more items in list").that(lld1.removeFirst()).isEqualTo(1);
+        assertWithMessage("case 3 : more items in list").that(lld1.toList()).containsExactly(2, 3, 4).inOrder();
+        assertWithMessage("case 3 : more items in list").that(lld1.size()).isEqualTo(3);
+
+        // case 4 : more removeFirst act
+        assertWithMessage("case 4 : more removeFirst act").that(lld1.removeFirst()).isEqualTo(2);
+        assertWithMessage("case 4 : more removeFirst act").that(lld1.toList()).containsExactly(3, 4).inOrder();
+        assertWithMessage("case 4 : more removeFirst act").that(lld1.removeFirst()).isEqualTo(3);
+        assertWithMessage("case 4 : more removeFirst act").that(lld1.toList()).containsExactly(4).inOrder();
+        assertWithMessage("case 4 : more removeFirst act").that(lld1.removeFirst()).isEqualTo(4);
+        assertWithMessage("case 4 : more removeFirst act").that(lld1.size()).isEqualTo(0);
+        assertWithMessage("case 4 : more removeFirst act").that(lld1.removeFirst()).isEqualTo(null);
+    }
+
+    @Test
+    public void removeLast() {
+        Deque61B<Integer> lld1 = new LinkedListDeque61B<>();
+        // case 1 : empty list
+        assertWithMessage("case 1 : empty list").that(lld1.removeLast()).isEqualTo(null);
+
+        // case 2 : only one items in list
+        lld1.addLast(1);
+        assertWithMessage("case 2 : only one items in list").that(lld1.removeLast()).isEqualTo(1);
+        assertWithMessage("case 2 : only one items in list").that(lld1.size()).isEqualTo(0);
+
+        // case 3 : more items
+        lld1.addLast(1);
+        lld1.addLast(2);
+        lld1.addLast(3);
+        assertWithMessage("case 3 : more items").that(lld1.removeLast()).isEqualTo(3);
+        assertWithMessage("case 3 : more items").that(lld1.size()).isEqualTo(2);
     }
 }

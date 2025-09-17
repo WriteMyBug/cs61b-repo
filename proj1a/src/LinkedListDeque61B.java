@@ -3,6 +3,8 @@ import java.util.List;
 
 public class LinkedListDeque61B<T> implements Deque61B<T>{
     private int size = 0;
+
+    private Node iterator;
     // double-linked node
     private class Node {
         public Node prev;
@@ -37,6 +39,7 @@ public class LinkedListDeque61B<T> implements Deque61B<T>{
             last.next = newNode;
             newNode.prev = last;
             last = newNode;
+            size++;
         }
     }
 
@@ -53,32 +56,60 @@ public class LinkedListDeque61B<T> implements Deque61B<T>{
 
     @Override
     public boolean isEmpty() {
-        return false;
+        return sentinel == last;
     }
 
     @Override
     public int size() {
-        return 1;
+        return size;
     }
 
     @Override
     public T removeFirst() {
-        return null;
+        if (size == 0) return null;
+        Node oriFirst = sentinel.next;
+        T val = oriFirst.value;
+        sentinel.next = oriFirst.next;
+        Node next = oriFirst.next;
+        if (next != null) next.prev = sentinel;
+        size--;
+        return val;
     }
 
     @Override
     public T removeLast() {
-        return null;
+        if (size == 0) return null;
+        T val = last.value;
+        last.prev.next = null;
+        last.prev = null;
+        size--;
+        return val;
     }
 
     @Override
     public T get(int index) {
-        return null;
+        if (index > size - 1) return null;
+        Node it = sentinel.next;
+        int cnt = 0;
+        while (it != null && cnt < index) {
+            it = it.next;
+            cnt++;
+        }
+        return it.value;
     }
 
     @Override
     public T getRecursive(int index) {
-        return null;
+        if (index > size - 1) return null;
+        return getRecursiveHelper(sentinel.next, index);
+    }
+
+    // when parameter is not enough for recursion, use a helper method
+    private T getRecursiveHelper(Node it, int index) {
+        if (index == 0) return it.value;
+        else {
+            return getRecursiveHelper(it.next, index - 1);
+        }
     }
 
     public LinkedListDeque61B() {
