@@ -4,7 +4,6 @@ import java.util.List;
 public class LinkedListDeque61B<T> implements Deque61B<T>{
     private int size = 0;
 
-    private Node iterator;
     // double-linked node
     private class Node {
         public Node prev;
